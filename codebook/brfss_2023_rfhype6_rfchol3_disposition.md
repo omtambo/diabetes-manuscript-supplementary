@@ -1,5 +1,21 @@
-# 2023 CDC BRFSS Codebook Disposition Notes: `_RFHYPE6` and `_RFCHOL3` ## Purpose This document records the official **2023 Behavioral Risk Factor Surveillance System (BRFSS)** coding rules and missing/unknown response dispositions for the calculated hypertension (`_RFHYPE6`) and high blood cholesterol (`_RFCHOL3`) indicators used in: > **Survey-Weighted Regression and Machine Learning for Classifying Diagnosed Diabetes in the U.S. Virgin Islands and Puerto Rico: A Matched-Cycle Benchmarking and Comparative Study Using the 2023 CDC BRFSS** --- ## Summary of Findings In the **2023 CDC BRFSS Codebook** and *Calculated Variables in the 2023 BRFSS Data File*, missing or unknown values on both `_RFHYPE6` and `_RFCHOL3` are assigned code **`9`**. Rather than representing a separate skip/not-asked routing category, code `9` aggregates respondents who answered **"Don't know / Not sure"**, **"Refused"**, or had **"Missing"** values on the underlying core questionnaire items. --- ## Variable-by-Variable Disposition ### 1. `_RFHYPE6` — Calculated High Blood Pressure (Hypertension) * **Source Item:** `BPHIGH6` (*"Have you ever been told by a doctor, nurse or other health professional that you have high blood pressure?"*) * **Coding Structure (`_RFHYPE6`):** * **`1` (No):** Adults who have not been told they have high blood pressure (`BPHIGH6` = `2`, `3` 
-gestationalonly
-, or `4` 
-borderline/pre-hypertensive
-). * **`2` (Yes):** Adults who have been told they have high blood pressure (`BPHIGH6` = `1`). * **`9` (Don't know / Refused / Missing):** Aggregates `BPHIGH6` = `7` (*Don't know / Not sure*), `BPHIGH6` = `9` (*Refused*), or missing responses. * **Routing Note:** `BPHIGH6` is a core questionnaire item asked of all respondents; code `9` on `_RFHYPE6` does not reflect a separate skip/not-asked routing path. ### 2. `_RFCHOL3` — Calculated High Blood Cholesterol * **Source Items:** * `CHOLCHK3` (*"About how long has it been since you last had your blood cholesterol checked?"*) * `TOLDHI3` (*"Have you ever been told by a doctor, nurse or other health professional that your blood cholesterol is high?"*) * **Coding Structure (`_RFCHOL3`):** * **`1` (No):** Adults who have had their cholesterol checked (`CHOLCHK3` = `1`–`6`) and have **not** been told it is high (`TOLDHI3` = `2`). * **`2` (Yes):** Adults who have had their cholesterol checked (`CHOLCHK3` = `1`–`6`) and **have** been told it is high (`TOLDHI3` = `1`). * **`9` (Don't know / Refused / Missing):** Aggregates respondents with *"Don't know / Not sure"* (`7`), *"Refused"* (`9`), or missing values on either `CHOLCHK3` or `TOLDHI3` (including respondents who never had their cholesterol checked or whose screening history was unknown/refused, resulting in missing `TOLDHI3`). * **Analytical Implication:** When code `9` is retained as an explicit category or excluded via complete-case filtering, analysts should note that it combines cognitive uncertainty (*Don't know/Not sure*), non-response (*Refused*), and upstream screening/item missingness rather than an isolated questionnaire skip code. --- ## Reference Documentation * Centers for Disease Control and Prevention (CDC). *2023 BRFSS Survey Data and Documentation: Codebook Report and Calculated Variables in the 2023 BRFSS Data File*. Atlanta, GA: U.S. Department of Health and Human Services.
+# 2023 BRFSS Codebook Disposition: `_RFHYPE6` and `_RFCHOL3`
+
+## Summary
+In the **2023 Behavioral Risk Factor Surveillance System (BRFSS)** documentation, unknown/missing values on calculated indicators **`_RFHYPE6`** (hypertension) and **`_RFCHOL3`** (high blood cholesterol) are assigned code **`9`**, representing a combined **"Don't know / Not sure," "Refused," or "Missing"** response disposition on the underlying source items rather than a distinct skip/not-asked routing category.
+
+---
+
+## Variable-by-Variable Disposition
+
+### `_RFHYPE6` — Calculated Hypertension Indicator
+* **Underlying Source Item:** `BPHIGH6` (ever told by a doctor, nurse, or other health professional that you have high blood pressure).
+* **Code `9` Disposition:** Reflects *Don't know / Not sure*, *Refused*, or *Missing* values on `BPHIGH6` rather than a separate skip/not-asked routing code.
+
+### `_RFCHOL3` — Calculated High Blood Cholesterol Indicator
+* **Underlying Source Items:** `CHOLCHK3` (how long since you last had your blood cholesterol checked) and `TOLDHI3` (ever told by a doctor, nurse, or other health professional that your blood cholesterol is high).
+* **Code `9` Disposition:** Reflects *Don't know / Not sure*, *Refused*, or *Missing* values on `CHOLCHK3` or `TOLDHI3` rather than a separate skip/not-asked routing code.
+
+---
+
+## Analytical Implication
+Because code `9` conflates respondent uncertainty (*Don't know / Not sure*), refusal (*Refused*), and item missingness (*Missing*) rather than denoting a structural skip pattern, analysts should explicitly document how code `9` is handled (retained as a separate category, complete-case exclusion, or imputation) in both methods and limitations sections.
