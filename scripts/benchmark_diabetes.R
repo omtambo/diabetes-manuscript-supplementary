@@ -24,7 +24,7 @@ suppressPackageStartupMessages({
 # ------------------------------------------------------------------------------
 # 0. Paths & Configuration
 # ------------------------------------------------------------------------------
-WORK_DIR <- "C:/Users/900130126/Videos/OFFICE WORK/OWEN NEW PUBLICATIONS/BRFSS_USVI_PR_Diabetes"
+WORK_DIR <- "C:/Users/~/BRFSS_USVI_PR_Diabetes"
 OUT_DIR  <- file.path(WORK_DIR, "brfss_2023_usvi_pr_outputs")
 dir.create(OUT_DIR, showWarnings = FALSE, recursive = TRUE)
 setwd(WORK_DIR)
