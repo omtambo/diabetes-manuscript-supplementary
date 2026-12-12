@@ -6,8 +6,8 @@ authors:
   - family-names: Mtambo
     given-names: Owen Paweni
     affiliation: University of the Virgin Islands
-repository-code: "https://github.com/omtambo/manuscript-supplementary"
-url: "https://github.com/omtambo/manuscript-supplementary"
+repository-code: "https://github.com/omtambo/diabetes-manuscript-supplementary"
+url: "https://github.com/omtambo/diabetes-manuscript-supplementary"
 license: MIT
 version: "1.0.0"
 date-released: "2026-12-12"
